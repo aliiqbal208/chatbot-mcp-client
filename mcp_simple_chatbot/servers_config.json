@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "http-mcp-server": {
+      "url": "http://localhost:9000/mcp",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    },
+    "sqlite": {
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "./test.db"]
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+    }
+  }
+}
