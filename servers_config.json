@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "sqlite": {
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "./test.db"]
+    },
+    "puppeteer": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+    },
+
+    "mcp-atlassian": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "JIRA_URL",
+        "-e",
+        "JIRA_USERNAME",
+        "-e",
+        "JIRA_API_TOKEN",
+        "ghcr.io/sooperset/mcp-atlassian:latest"
+      ],
+      "env": {
+        "JIRA_URL": "https://thefreetest.atlassian.net",
+        "JIRA_USERNAME": "muhammad.ali@arthur.digital",
+        "JIRA_API_TOKEN": "ATATT3xFfGF0b_2yszoATWwmmeyf-romqIjEkrFEXQDnlMoqOPlVWxMS-DleAbPr4Bj8xeOULTS1nG8k1v_wg3l3D4koRt4Og02Tue2ThdHLNtjinJ1kekgwE91Q-5Lmb9rKpBqZi8KvnnxjpLkxDONIMK656aogW76ZD3FhgGPml4lAharloRQ=CE63BF34"
+      }
+    }
+  }
+}
